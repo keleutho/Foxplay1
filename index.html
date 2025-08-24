@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoxPlay - Seu streaming completo com a Raposa</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --orange: #FF7F00;
+            --orange-dark: #E67E00;
+            --brown: #8B4513;
+            --brown-light: #A0522D;
+            --off-white: #F5F5F5;
+            --gray: #64748b;
+            --dark: #1E1E1E;
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--off-white);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        ul {
+            list-style: none;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--orange);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background: var(--orange-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-whatsapp {
+            background: #25D366;
+        }
+        
+        .btn-whatsapp:hover {
+            background: #128C7E;
+        }
+        
+        .section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+            color: var(--brown);
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            color: var(--gray);
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto 50px;
+        }
+        
+        header {
+            background: var(--brown);
+            color: white;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--orange);
+        }
+        
+        .logo-img {
+            width: 40px;
+            height: 40px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+        
+        .nav-links a {
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        
+        .nav-links a:hover {
+            color: var(--orange);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: white;
+        }
+        
+        .hero {
+            padding: 160px 0 100px;
+            background: linear-gradient(135deg, var(--off-white) 0%, #f8d7b0 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+        
+        .hero-text {
+            flex: 1;
+        }
+        
+        .hero-title {
+            font-size: 3.2rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            font-weight: 800;
+            color: var(--brown);
+        }
+        
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--gray);
+            margin-bottom: 30px;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .hero-image {
+            flex: 1;
+            position: relative;
+            text-align: center;
+        }
+        
+        .contents {
+            background: white;
+        }
+        
+        .contents-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .content-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+            text-align: center;
+            border: 2px solid transparent;
+        }
+        
+        .content-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            border-color: var(--orange);
+        }
+        
+        .content-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--orange);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+        }
+        
+        .content-title {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: var(--brown);
+        }
+        
+        .content-desc {
+            color: var(--gray);
+        }
+        
+        .plans {
+            background: linear-gradient(135deg, var(--off-white) 0%, #f8d7b0 100%);
+        }
+        
+        .plans-toggle {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+            background: white;
+            border-radius: 50px;
+            padding: 5px;
+            width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .toggle-btn {
+            padding: 10px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+        }
+        
+        .toggle-btn.active {
+            background: var(--orange);
+            color: white;
+        }
+        
+        .plans-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .plan-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .plan-card.popular {
+            border: 2px solid var(--orange);
+            transform: scale(1.05);
+        }
+        
+        .plan-card.popular::before {
+            content: "Mais Popular";
+            position: absolute;
+            top: 15px;
+            right: -30px;
+            background: var(--orange);
+            color: white;
+            padding: 5px 30px;
+            font-size: 0.8rem;
+            transform: rotate(45deg);
+        }
+        
+        .plan-title {
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            color: var(--brown);
+        }
+        
+        .plan-price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--orange);
+            margin-bottom: 10px;
+        }
+        
+        .plan-period {
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+        
+        .plan-features {
+            margin-bottom: 30px;
+        }
+        
+        .plan-features li {
+            margin-bottom: 10px;
+            color: var(--gray);
+        }
+        
+        .about {
+            background: white;
+        }
+        
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-title {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            color: var(--brown);
+        }
+        
+        .about-desc {
+            color: var(--gray);
+            margin-bottom: 30px;
+        }
+        
+        .about-image {
+            flex: 1;
+            text-align: center;
+        }
+        
+        .compatibility {
+            background: var(--off-white);
+        }
+        
+        .compatibility-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+        
+        .compatibility-item {
+            padding: 30px 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+        
+        .compatibility-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .compatibility-icon {
+            font-size: 3rem;
+            color: var(--orange);
+            margin-bottom: 15px;
+        }
+        
+        .compatibility-name {
+            font-weight: 600;
+            color: var(--brown);
+        }
+        
+        .faq {
+            background: white;
+        }
+        
+        .faq-item {
+            margin-bottom: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+            background: var(--off-white);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .faq-question {
+            padding: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--off-white);
+            transition: var(--transition);
+        }
+        
+        .faq-question:hover {
+            background: #e8e8e8;
+        }
+        
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+        }
+        
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+            padding: 0 20px 20px;
+        }
+        
+        .contact {
+            background: linear-gradient(135deg, var(--off-white) 0%, #f8d7b0 100%);
+            text-align: center;
+        }
+        
+        .contact-options {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+        
+        .contact-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+            width: 300px;
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .contact-icon {
+            font-size: 2.5rem;
+            color: var(--orange);
+            margin-bottom: 15px;
+        }
+        
+        .contact-title {
+            font-weight: 600;
+            color: var(--brown);
+            margin-bottom: 10px;
+        }
+        
+        .contact-info {
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+        
+        footer {
+            background: var(--brown);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            color: var(--orange);
+        }
+        
+        .footer-desc {
+            color: #e0e0e0;
+            margin-bottom: 20px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+        
+        .social-links a:hover {
+            background: var(--orange);
+        }
+        
+        .footer-title {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            font-weight: 600;
+            color: var(--orange);
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .footer-links a {
+            color: #e0e0e0;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .footer-links a:hover {
+            color: var(--orange);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #c2c2c2;
+            font-size: 0.9rem;
+        }
+        
+        .floating-whatsapp {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            z-index: 999;
+            transition: var(--transition);
+        }
+        
+        .floating-whatsapp:hover {
+            background: #128C7E;
+            transform: scale(1.1);
+        }
+        
+        .whatsapp-icon {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        @media (max-width: 992px) {
+            .hero-content,
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .hero {
+                padding: 140px 0 80px;
+            }
+            
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .plan-card.popular {
+                transform: scale(1);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background: var(--brown);
+                flex-direction: column;
+                padding: 20px;
+                text-align: center;
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+            }
+            
+            .plans-toggle {
+                flex-direction: column;
+                border-radius: 10px;
+            }
+            
+            .toggle-btn {
+                width: 100%;
+                text-align: center;
+            }
+            
+            .contact-options {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .footer-links li {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <svg class="logo-img" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M50,15 C30,15 15,30 15,50 C15,70 30,85 50,85 C70,85 85,70 85,50 C85,30 70,15 50,15 Z" fill="#FF7F00"/>
+                    <path d="M65,40 C70,40 75,45 75,50 C75,55 70,60 65,60 C60,60 55,55 55,50 C55,45 60,40 65,40 Z" fill="white"/>
+                    <path d="M35,40 C40,40 45,45 45,50 C45,55 40,60 35,60 C30,60 25,55 25,50 C25,45 30,40 35,40 Z" fill="white"/>
+                    <path d="M40,70 C45,75 55,75 60,70" stroke="white" stroke-width="5" fill="none"/>
+                    <path d="M30,35 L20,25" stroke="#8B4513" stroke-width="5"/>
+                    <path d="M70,35 L80,25" stroke="#8B4513" stroke-width="5"/>
+                </svg>
+                FoxPlay
+            </a>
+            
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#home">Início</a></li>
+                    <li><a href="#contents">Conteúdos</a></li>
+                    <li><a href="#plans">Planos</a></li>
+                    <li><a href="#compatibility">Compatibilidade</a></li>
+                    <li><a href="#about">Sobre</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="#contact">Contato</a></li>
+                </ul>
+            </nav>
+            
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="container hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">Tudo o que você ama em um só lugar</h1>
+                <p class="hero-subtitle">Assista a filmes, séres, novelas, doramas e os melhores jogos de futebol e basquete com a Raposa mais esperta do streaming!</p>
+                <div class="hero-buttons">
+                    <a href="#plans" class="btn">Assine agora</a>
+                    <a href="https://wa.me/5598991416144?text=Olá!%20Gostaria%20de%20saber%20mais%20sobre%20os%20planos%20FoxPlay" class="btn btn-whatsapp" target="_blank">
+                        <span class="whatsapp-icon"><i class="fab fa-whatsapp"></i> Fale conosco</span>
+                    </a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <svg viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M250,100 C350,50 450,100 450,200 C450,300 350,350 250,300 C150,350 50,300 50,200 C50,100 150,50 250,100 Z" fill="#FF7F00"/>
+                    <circle cx="200" cy="180" r="30" fill="white"/>
+                    <circle cx="300" cy="180" r="30" fill="white"/>
+                    <circle cx="200" cy="180" r="10" fill="#8B4513"/>
+                    <circle cx="300" cy="180" r="10" fill="#8B4513"/>
+                    <path d="M200,250 C220,270 280,270 300,250" stroke="#8B4513" stroke-width="5" fill="none"/>
+                    <path d="M150,120 L100,80" stroke="#8B4513" stroke-width="5"/>
+                    <path d="M350,120 L400,80" stroke="#8B4513" stroke-width="5"/>
+                    <path d="M250,300 L250,350" stroke="#8B4513" stroke-width="5"/>
+                    <path d="M230,330 L270,330" stroke="#8B4513" stroke-width="5"/>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <section class="section contents" id="contents">
+        <div class="container">
+            <h2 class="section-title">Nossos Conteúdos</h2>
+            <p class="section-subtitle">Acesso completo a milhares de horas de entretenimento para toda a família</p>
+            
+            <div class="contents-grid">
+                <div class="content-card">
+                    <div class="content-icon">
+                        <i class="fas fa-globe-americas"></i>
+                    </div>
+                    <h3 class="content-title">GloboPlay</h3>
+                    <p class="content-desc">Novelas, séries e programas da Globo para você maratonar</p>
+                </div>
+                
+                <div class="content-card">
+                    <div class="content-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3 class="content-title">Novelas Turcas</h3>
+                    <p class="content-desc">As histórias românticas mais famosas da Turquia</p>
+                </div>
+                
+                <div class="content-card">
+                    <div class="content-icon">
+                        <i class="fas fa-theater-masks"></i>
+                    </div>
+                    <h3 class="content-title">Doramas</h3>
+                    <p class="content-desc">Dramas asiáticos com as melhores histórias e atuações</p>
+                </div>
+                
+                <div class="content-card">
+                    <div class="content-icon">
+                        <i class="fas fa-tv"></i>
+                    </div>
+                    <h3 class="content-title">Netflix</h3>
+                    <p class="content-desc">Catálogo completo da Netflix disponível em nossa plataforma</p>
+                </div>
+                
+                <div class="content-card">
+                    <div class="content-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h3 class="content-title">Prime Video</h3>
+                    <p class="content-desc">Filmes e séries exclusivas do Amazon Prime</p>
+                </div>
+                
+                <div class="content-card">
+                    <div class="content-icon">
+                        <i class="fas fa-apple-alt"></i>
+                    </div>
+                    <h3 class="content-title">Apple TV</h3>
+                    <p class="content-desc">Conteúdo original Apple com a melhor qualidade</p>
+                </div>
+                
+                <div class="content-card">
+                    <div class="content-icon">
+                        <i class="fas fa-futbol"></i>
+                    </div>
+                    <h3 class="content-title">Jogos de Futebol</h3>
+                    <p class="content-desc">Campeonato Brasileiro, Libertadores e Europeus</p>
+                </div>
+                
+                <div class="content-card">
+                    <div class="content-icon">
+                        <i class="fas fa-basketball-ball"></i>
+                    </div>
+                    <h3 class="content-title">NBA & NBB</h3>
+                    <p class="content-desc">Melhores jogos da NBA norte-americana e NBB brasileiro</p>
+                </div>
+                
+                <div class="content-card">
+                    <div class="content-icon">
+                        <i class="fas fa-football-ball"></i>
+                    </div>
+                    <h3 class="content-title">NFL</h3>
+                    <p class="content-desc">Partidas emocionantes da Liga Nacional de Futebol Americano</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section plans" id="plans">
+        <div class="container">
+            <h2 class="section-title">Nossos Planos</h2>
+            <p class="section-subtitle">Escolha o plano ideal para seu entretenimento</p>
+            
+            <div class="plans-toggle">
+                <div class="toggle-btn active" id="toggle-2-telas">2 Telas</div>
+                <div class="toggle-btn" id="toggle-3-telas">3 Telas</div>
+            </div>
+            
+            <div class="plans-grid" id="plans-2-telas">
+                <div class="plan-card">
+                    <h3 class="plan-title">Plano Mensal</h3>
+                    <div class="plan-price">R$ 25</div>
+                    <div class="plan-period">por mês</div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check" style="color: var(--orange);"></i> 2 telas simultâneas</li>
+                        <li><i class="fas fa-check" style="color: var(--orange);"></i> Acesso a todos os conteúdos</li>
+                        <li><i class="fas fa-check" style="color: var(--orange);"></i> Qualidade Full HD</li>
+                        <li><i class="fas fa-check" style="color: var(--orange);"></i> Suporte 24/7</li>
+                    </ul>
+                    <a href="https://wa.me/5598991416144?text=Olá!%20Quero%20assinar%20o%20plano%20mensal%20de%202%20telas%20por%20R$%2025" class="btn" target="_blank">
+                        <span class="whatsapp-icon"><i class="fab fa-whatsapp"></i> Assinar agora</span>
+                    </a>
+                </div>
+                
+                <div class="plan-card popular">
+                    <h3 class="plan-title">Plano Trimestral</h3>
+                    <div class="plan-price">R$ 55</div>
+                    <div class="plan-period">por 3 meses (economize R$ 20)</div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check" style="color: var(--orange);"></i> 2 telas simultâneas</li>
+                        <li><i class="fas fa-check" style="color: var(--orange);"></i> Acesso a todos os conteúdos</li>
+                        <li><i class="fas fa-check" style="color: var(--orange);"></i> Qualidade Full HD</li>
+                        <li><i class="fas fa-check" style="color: var(--orange);"></i> Suporte 24/7</li>
+                    </ul>
+                    <a href="https://wa.me/5598991416144?text=Olá!%20Quero%20assinar%20o%20plano%20trimestral%20de%202%20telas%20por%20R$%2055" class="btn" target="_blank">
+                        <span class="whatsapp-icon"><i class="fab fa-whatsapp"></i> Assinar agora</span>
+                    </a>
+                </div>
+                
+                <div class="plan-card">
+                    <h3 class="plan-title">Plano Semestral</h3>
+                    <div class="plan-price">R$ 85</div>
+                    <div class="plan-period">por 6 meses (economize R$ 65)</div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check" style="color: var(--orange);"></i> 2 telas simultâneas</li>
+                        <li><i class="fas fa-check" style="color: var(--orange);"></i> Acesso a todos os conteúdos</li>
+                        <li><i class="fas fa-check" style="color: var(--orange);"></i> Qualidade Full HD</li>
+                        <li><i class="fas fa-check" style="color: var(--orange);"></i> Suporte prioritário</li>
+                    </ul>
+                    <a href="https://wa.me/5598991416144?text=Olá!%20Quero%20assinar%20o%20plano%20semestral%20de%202%20telas%20por%20R$%2085" class="btn" target="_blank">
+                        <span class="whatsapp-icon"><i class="fab fa-whatsapp"></i> Assinar agora</span>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="plans-grid" id="plans-3-telas" style="display: none;">
+                <div class="plan-card">
+                    <h3 class="plan-title">Plano Mensal</h3>
+                    <div class="plan-price">R$ 45</div>
+                    <div class="plan-period">por mês</div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check" style="color: var(--orange);"></i> 3 telas simultâneas</li>
+                        <li><i class="fas fa-check" style="color: var(--orange);"></i> Acesso a todos os conteúdos</li>
+                        <li><i class="fas fa-check" style="color: var(--orange);"></i> Qualidade Full HD</li>
+                        <li><i class="fas fa-check" style="color: var(--orange);"></i> Suporte 24/7</li>
+                    </ul>
+                    <a href="https://wa.me/5598991416144?text=Olá!%20Quero%20assinar%20o%20plano%20mensal%20de%203%20telas%20por%20R$%2045" class="btn" target="_blank">
+                        <span class="whatsapp-icon"><i class="fab fa-whatsapp"></i> Assinar agora</span>
+                    </a>
+                </div>
+                
+                <div class="plan-card popular">
+                    <h3 class="plan-title">Plano Trimestral</h3>
+                    <div class="plan-price">R$ 65</div>
+                    <div class="plan-period">por 3 meses (economize R$ 70)</div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check" style="color: var(--orange);"></i> 3 telas simultâneas</li>
+                        <li><i class="fas fa-check" style="color: var(--orange);"></i> Acesso a todos os conteúdos</li>
+                        <li><i class="fas fa-check" style="color: var(--orange);"></i> Qualidade Full HD</li>
+                        <li><i class="fas fa-check" style="color: var(--orange);"></i> Suporte 24/7</li>
+                    </ul>
+                    <a href="https://wa.me/5598991416144?text=Olá!%20Quero%20assinar%20o%20plano%20trimestral%20de%203%20telas%20por%20R$%2065" class="btn" target="_blank">
+                        <span class="whatsapp-icon"><i class="fab fa-whatsapp"></i> Assinar agora</span>
+                    </a>
+                </div>
+                
+                <div class="plan-card">
+                    <h3 class="plan-title">Plano Semestral</h3>
+                    <div class="plan-price">R$ 95</div>
+                    <div class="plan-period">por 6 meses (economize R$ 175)</div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check" style="color: var(--orange);"></i> 3 telas simultâneas</li>
+                        <li><i class="fas fa-check" style="color: var(--orange);"></i> Acesso a todos os conteúdos</li>
+                        <li><i class="fas fa-check" style="color: var(--orange);"></i> Qualidade Full HD</li>
+                        <li><i class="fas fa-check" style="color: var(--orange);"></i> Suporte prioritário</li>
+                    </ul>
+                    <a href="https://wa.me/5598991416144?text=Olá!%20Quero%20assinar%20o%20plano%20semestral%20de%203%20telas%20por%20R$%2095" class="btn" target="_blank">
+                        <span class="whatsapp-icon"><i class="fab fa-whatsapp"></i> Assinar agora</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section compatibility" id="compatibility">
+        <div class="container">
+            <h2 class="section-title">Compatível com seus dispositivos</h2>
+            <p class="section-subtitle">Assista onde quiser, quando quiser em qualquer dispositivo</p>
+            
+            <div class="compatibility-grid">
+                <div class="compatibility-item">
+                    <div class="compatibility-icon">
+                        <i class="fas fa-tv"></i>
+                    </div>
+                    <h3 class="compatibility-name">Android TV</h3>
+                </div>
+                
+                <div class="compatibility-item">
+                    <div class="compatibility-icon">
+                        <i class="fas fa-tv"></i>
+                    </div>
+                    <h3 class="compatibility-name">Smart TV</h3>
+                </div>
+                
+                <div class="compatibility-item">
+                    <div class="compatibility-icon">
+                        <i class="fas fa-tv"></i>
+                    </div>
+                    <h3 class="compatibility-name">TV Box</h3>
+                </div>
+                
+                <div class="compatibility-item">
+                    <div class="compatibility-icon">
+                        <i class="fas fa-laptop"></i>
+                    </div>
+                    <h3 class="compatibility-name">Notebook</h3>
+                </div>
+                
+                <div class="compatibility-item">
+                    <div class="compatibility-icon">
+                        <i class="fas fa-desktop"></i>
+                    </div>
+                    <h3 class="compatibility-name">Computador</h3>
+                </div>
+                
+                <div class="compatibility-item">
+                    <div class="compatibility-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3 class="compatibility-name">Celular</h3>
+                </div>
+                
+                <div class="compatibility-item">
+                    <div class="compatibility-icon">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <h3 class="compatibility-name">Xbox</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section about" id="about">
+        <div class="container about-content">
+            <div class="about-text">
+                <h2 class="about-title">Sobre a FoxPlay</h2>
+                <p class="about-desc">A FoxPlay nasceu da paixão por entretenimento de qualidade e da vontade de oferecer tudo em um só lugar, por um preço justo. Nossa mascote, a raposa, representa a esperteza em encontrar as melhores opções para nossos clientes.</p>
+                <p class="about-desc">Somos uma plataforma de streaming que reúne os melhores conteúdos do Brasil e do mundo: desde as novelas turcas mais emocionantes até os jogos de futebol mais aguardados, passando por doramas, séries e filmes exclusivos.</p>
+                <p class="about-desc">Com a FoxPlay, você tem acesso a tudo isso com a praticidade de um único aplicativo, uma única assinatura e suporte especializado 24 horas por dia.</p>
+                <a href="#plans" class="btn">Experimente agora</a>
+            </div>
+            <div class="about-image">
+                <svg viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M250,100 C350,50 450,100 450,200 C450,300 350,350 250,300 C150,350 50,300 50,200 C50,100 150,50 250,100 Z" fill="#FF7F00"/>
+                    <circle cx="200" cy="180" r="30" fill="white"/>
+                    <circle cx="300" cy="180" r="30" fill="white"/>
+                    <circle cx="200" cy="180" r="10" fill="#8B4513"/>
+                    <circle cx="300" cy="180" r="10" fill="#8B4513"/>
+                    <path d="M200,250 C220,270 280,270 300,250" stroke="#8B4513" stroke-width="5" fill="none"/>
+                    <path d="M150,120 L100,80" stroke="#8B4513" stroke-width="5"/>
+                    <path d="M350,120 L400,80" stroke="#8B4513" stroke-width="5"/>
+                    <path d="M250,300 L250,350" stroke="#8B4513" stroke-width="5"/>
+                    <path d="M230,330 L270,330" stroke="#8B4513" stroke-width="5"/>
+                    <path d="M200,150 L150,130" stroke="#8B4513" stroke-width="3"/>
+                    <path d="M300,150 L350,130" stroke="#8B4513" stroke-width="3"/>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <section class="section faq" id="faq">
+        <div class="container">
+            <h2 class="section-title">Perguntas Frequentes</h2>
+            <p class="section-subtitle">Tire suas dúvidas sobre a FoxPlay</p>
+            
+            <div class="faq-list">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Como assino o FoxPlay? <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>É simples! Basta escolher o plano desejado, clicar em "Assinar agora" e você será direcionado para nosso WhatsApp para finalizar a assinatura. Em instantes você receberá as instruções de acesso.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Em quais dispositivos posso assistir? <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>O FoxPlay está disponível para Android TV, Smart TV, TV Box, Notebook, Computador, Celular e Xbox. Temos aplicativos para Android, iOS и apps dedicados para diversas plataformas.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Os jogos de futebol são transmitidos ao vivo? <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Sim! Transmitimos ao vivo todos os jogos do Campeonato Brasileiro, Libertadores e os principais campeonatos europeus, além de NBA, NBB e NFL.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Posso assistir em mais de um dispositivo ao mesmo tempo? <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Sim! Dependendo do plano escolhido, você pode assistir em 2 ou 3 dispositivos simultaneamente. Todos os planos permitem criar até 5 perfis diferentes para toda a família.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Como funciona o cancelamento? <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>O cancelamento é simples e não possui taxas ou fidelidade. Você pode cancelar a qualquer momento através do nosso WhatsApp, e continuará tendo acesso até o final do período contratado.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">Entre em Contato</h2>
+            <p class="section-subtitle">Estamos aqui para ajudar você! Entre em contato conosco por WhatsApp</p>
+            
+            <div class="contact-options">
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <h3 class="contact-title">WhatsApp</h3>
+                    <p class="contact-info">(98) 99141-6144</p>
+                    <a href="https://wa.me/5598991416144?text=Olá!%20Gostaria%20de%20saber%20mais%20sobre%20os%20planos%20FoxPlay" class="btn btn-whatsapp" target="_blank">
+                        <span class="whatsapp-icon"><i class="fab fa-whatsapp"></i> Enviar mensagem</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <svg width="30" height="30" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M50,15 C30,15 15,30 15,50 C15,70 30,85 50,85 C70,85 85,70 85,50 C85,30 70,15 50,15 Z" fill="#FF7F00"/>
+                            <path d="M65,40 C70,40 75,45 75,50 C75,55 70,60 65,60 C60,60 55,55 55,50 C55,45 60,40 65,40 Z" fill="white"/>
+                            <path d="M35,40 C40,40 45,45 45,50 C45,55 40,60 35,60 C30,60 25,55 25,50 C25,45 30,40 35,40 Z" fill="white"/>
+                            <path d="M40,70 C45,75 55,75 60,70" stroke="white" stroke-width="5" fill="none"/>
+                            <path d="M30,35 L20,25" stroke="#8B4513" stroke-width="5"/>
+                            <path d="M70,35 L80,25" stroke="#8B4513" stroke-width="5"/>
+                        </svg>
+                        FoxPlay
+                    </div>
+                    <p class="footer-desc">O streaming mais completo com a Raposa mais esperta! Todos os conteúdos que você ama em um só lugar.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3 class="footer-title">Conteúdos</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">GloboPlay</a></li>
+                        <li><a href="#">Novelas Turcas</a></li>
+                        <li><a href="#">Doramas</a></li>
+                        <li><a href="#">Netflix</a></li>
+                        <li><a href="#">Prime Video</a></li>
+                        <li><a href="#">Apple TV</a></li>
+                        <li><a href="#">Esportes</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3 class="footer-title">A FoxPlay</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Sobre nós</a></li>
+                        <li><a href="#">Perguntas frequentes</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Trabalhe conosco</a></li>
+                        <li><a href="#contact">Contato</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3 class="footer-title">Suporte</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Central de ajuda</a></li>
+                        <li><a href="#compatibility">Dispositivos compatíveis</a></li>
+                        <li><a href="#">Termos de uso</a></li>
+                        <li><a href="#">Política de privacidade</a></li>
+                        <li>
+                            <a href="https://wa.me/5598991416144?text=Olá!%20Preciso%20de%20suporte%20técnico" target="_blank">
+                                <span class="whatsapp-icon"><i class="fab fa-whatsapp"></i> Suporte pelo WhatsApp</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                &copy; 2023 FoxPlay - Todos os direitos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/5598991416144?text=Olá!%20Gostaria%20de%20saber%20mais%20sobre%20os%20planos%20FoxPlay" class="floating-whatsapp" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+        
+        const toggle2Telas = document.getElementById('toggle-2-telas');
+        const toggle3Telas = document.getElementById('toggle-3-telas');
+        const plans2Telas = document.getElementById('plans-2-telas');
+        const plans3Telas = document.getElementById('plans-3-telas');
+        
+        toggle2Telas.addEventListener('click', () => {
+            toggle2Telas.classList.add('active');
+            toggle3Telas.classList.remove('active');
+            plans2Telas.style.display = 'grid';
+            plans3Telas.style.display = 'none';
+        });
+        
+        toggle3Telas.addEventListener('click', () => {
+            toggle3Telas.classList.add('active');
+            toggle2Telas.classList.remove('active');
+            plans2Telas.style.display = 'none';
+            plans3Telas.style.display = 'grid';
+        });
+        
+        const faqItems = document.querySelectorAll('.faq-item');
+        
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            
+            question.addEventListener('click', () => {
+                item.classList.toggle('active');
+            });
+        });
+    </script>
+</body>
+</html>
